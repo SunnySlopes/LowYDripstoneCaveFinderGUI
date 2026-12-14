@@ -14,9 +14,9 @@ public final class WeirdnessYOffset {
     /** Single-seed searches whose block area is at least this run the luck check. */
     public static final long MIN_SEARCH_AREA = 6000001L * 6000001L;
     /** First-tab scores strictly below this offer the fast-search prompt. */
-    public static final float LUCKY_BELOW = 0.75f;
+    public static final float LUCKY_BELOW = 0.65f;
     /** Fast-search scores strictly above this warn that the search will likely come out nothing. */
-    public static final float LUCKY_LOW_PROB_BELOW = 0.85f;
+    public static final float LUCKY_LOW_PROB_BELOW = 0.75f;
 
     private WeirdnessYOffset() {
     }

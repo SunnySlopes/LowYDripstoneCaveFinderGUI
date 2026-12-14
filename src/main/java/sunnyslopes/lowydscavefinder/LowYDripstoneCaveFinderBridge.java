@@ -229,12 +229,12 @@ public final class LowYDripstoneCaveFinderBridge {
     /**
      * Weirdness y-offset score, computed by the base submodule.
      *
-     * <p>score = |yo0A-0.5| + |yo1A-0.5| + |yo0B-0.5| + |yo1B-0.5|,
+     * <p>score = |yo0A-0.5| + |yo0B-0.5| + (|yo1A-0.5| + |yo1B-0.5|) * 3/4,
      * yo = top 24 bits of the octave fork * 2^-24. The GUI owns the
-     * {@code 0.75} / {@code 0.85} threshold comparison and the page jump.
+     * {@code 0.65} / {@code 0.75} threshold comparison and the page jump.
      *
      * @param seed world seed
-     * @return score in {@code [0, 2]}
+     * @return score in {@code [0, 1.75]}
      */
     public static native float weirdnessYOffset(long seed);
 

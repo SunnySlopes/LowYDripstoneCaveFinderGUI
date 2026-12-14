@@ -54,7 +54,7 @@ The first two tabs include a **Fast Mode** checkbox (on by default) and a **Game
 
 ### Fast Single Seed Search / 快速单种子搜索
 
-Use this tab when you trust the seed (its weirdness y-offset is low enough(<0.75, only 20% of all seeds meet the demand), which means more variated weirdness and more pits). A hit can show up in about **1% to 5%** of the time a normal search would take. The longer it takes, the more likely the best one is in it. If it comes back empty, run the normal single-seed search.
+Use this tab when you trust the seed (its weirdness y-offset is low enough(<0.65, only 20% of all seeds meet the demand), which means more variated weirdness and more pits). A hit can show up in about **1% to 5%** of the time a normal search would take. The longer it takes, the more likely the best one is in it. If it comes back empty, run the normal single-seed search.
 
 Coordinates default to the world border (±30000000) and can be changed. Like the other tabs, a **square side length** checkbox fills the four bounds from a square centered at (0, 0) and locks those fields. **Reset Coordinates to World Border** checks the box again and restores that side length.
 
@@ -63,7 +63,7 @@ Coordinates default to the world border (±30000000) and can be changed. Like th
 - This tab does not use the Fast Mode checkbox. Progress is four phases: octave cache, finding large pits, continentalness check, precise check of candidate points.
 - Click **Start Search** yourself. Switching to this tab never starts a search.
 
-对种子够自信（奇异值 y-offset 足够低（<0.75，只有约20%种子满足条件），通常意味着奇异值波动大，全图有更多“大坑”）时先用这一页。出结果大约只要正常搜索 **1%～5%** 的时间，耗时越长说明最大值越有可能就在其中。空手而归就回到正常的单种子搜索。
+对种子够自信（奇异值 y-offset 足够低（<0.65，只有约20%种子满足条件），通常意味着奇异值波动大，全图有更多“大坑”）时先用这一页。出结果大约只要正常搜索 **1%～5%** 的时间，耗时越长说明最大值越有可能就在其中。空手而归就回到正常的单种子搜索。
 
 坐标默认是世界边界（±30000000），可以改。和另外两页一样有**正方形区域边长**：勾选后以 (0, 0) 为中心填入四个坐标并锁住它们。**重置坐标为世界边界**会重新勾选，并把边长恢复成世界边界。
 
@@ -74,14 +74,14 @@ Coordinates default to the world border (±30000000) and can be changed. Like th
 
 #### Jump from Single Seed Search / 从单种子搜索跳转
 
-The prompt appears only when you click **Start Search** on **Single Seed Search**, and only when the search box is at least **6000001 × 6000001** blocks. The program then scores the seed's weirdness y-offset. Thresholds live in `WeirdnessYOffset`: `MIN_SEARCH_AREA`, `LUCKY_BELOW` (0.75), `LUCKY_LOW_PROB_BELOW` (0.85).
+The prompt appears only when you click **Start Search** on **Single Seed Search**, and only when the search box is at least **6000001 × 6000001** blocks. The program then scores the seed's weirdness y-offset. Thresholds live in `WeirdnessYOffset`: `MIN_SEARCH_AREA`, `LUCKY_BELOW` (0.65), `LUCKY_LOW_PROB_BELOW` (0.75).
 
 | Where / 位置 | y-offset | What happens / 行为 |
 |---|---|---|
-| First tab / 第一页 | `< 0.75` | Offers fast search / 询问要不要去快速搜索 |
-| First tab / 第一页 | `≥ 0.75` | No dialog. The original search starts / 不弹框，直接开始原搜索 |
-| Fast tab, before search / 快速页，开搜前 | `> 0.85` | Warns that fast search will likely come back empty / 提示快速搜索很可能会空手而归 |
-| Fast tab, before search / 快速页，开搜前 | `≤ 0.85` | Search starts / 直接开始搜索 |
+| First tab / 第一页 | `< 0.65` | Offers fast search / 询问要不要去快速搜索 |
+| First tab / 第一页 | `≥ 0.65` | No dialog. The original search starts / 不弹框，直接开始原搜索 |
+| Fast tab, before search / 快速页，开搜前 | `> 0.75` | Warns that fast search will likely come back empty / 提示快速搜索很可能会空手而归 |
+| Fast tab, before search / 快速页，开搜前 | `≤ 0.75` | Search starts / 直接开始搜索 |
 
 The seed-list tab never shows these dialogs. Closing a dialog starts neither search.
 
@@ -89,7 +89,7 @@ The seed-list tab never shows these dialogs. Closing a dialog starts neither sea
 - **算了吧，继续原搜索 / don't cheat me! remain on this page** continues the search you just started.
 - On the fast tab, **I'll try anyway / 我偏要试试** starts the fast search. **OK / 好的** switches back to **Single Seed Search** and copies the seed, thread count, game version, coordinates, area ratio, and the sample Y range. River weight and Fast Mode stay at the values already on the first tab (a blank river weight is filled with the default 0.70). That jump does not start a search.
 
-只有在**单种子搜索**里点**开始搜索**，并且搜索范围不小于 **6000001 × 6000001** 格时，才会询问要不要去快速搜索。程序计算该种子的奇异值 y-offset。阈值在 `WeirdnessYOffset`：`MIN_SEARCH_AREA`、`LUCKY_BELOW`（0.75）、`LUCKY_LOW_PROB_BELOW`（0.85）。offset 不低于 0.75 时，第一页不再弹框。
+只有在**单种子搜索**里点**开始搜索**，并且搜索范围不小于 **6000001 × 6000001** 格时，才会询问要不要去快速搜索。程序计算该种子的奇异值 y-offset。阈值在 `WeirdnessYOffset`：`MIN_SEARCH_AREA`、`LUCKY_BELOW`（0.65）、`LUCKY_LOW_PROB_BELOW`（0.75）。offset 不低于 0.65 时，第一页不再弹框。
 
 种子列表页不会弹出这些框。关掉弹框则两边都不开始搜索。
 
@@ -247,8 +247,8 @@ It builds on [cubiomes](https://github.com/Cubitect/cubiomes) by Cubitect (MIT).
 - Use a thread count that matches your CPU capability for best stability.
 - Native libraries (`dll`/`so`) are packaged in the jar and extracted to a temporary directory at runtime.
 - The weirdness y-offset score is computed by the base submodule through
-  `LowYDripstoneCaveFinderBridge.weirdnessYOffset(long)`; the `0.75` / `0.85`
-  thresholds and the fast-search page jump stay in the GUI.
+  `LowYDripstoneCaveFinderBridge.weirdnessYOffset(long)`; the `0.65` /
+  `0.75` thresholds and the fast-search page jump stay in the GUI.
 - To update the native code, change `LowYDripstoneCaveFinderBase` and rebuild
   with `gradlew buildDistribution`.
 - The GUI passes `riverWeight = 0.7` on both search tabs; the base CLI default is
@@ -261,8 +261,8 @@ It builds on [cubiomes](https://github.com/Cubitect/cubiomes) by Cubitect (MIT).
 - 建议根据 CPU 性能设置线程数以获得更稳定的体验。
 - 原生库（`dll`/`so`）已打包进 jar，运行时会自动解压到临时目录加载。
 - 奇异值 y-offset 分数由 base 子模块通过
-  `LowYDripstoneCaveFinderBridge.weirdnessYOffset(long)` 计算；`0.75` / `0.85`
-  阈值判断与快速搜索页跳转仍由主模块执行。
+  `LowYDripstoneCaveFinderBridge.weirdnessYOffset(long)` 计算；`0.65` /
+  `0.75` 阈值判断与快速搜索页跳转仍由主模块执行。
 - 界面两个搜索页传 `riverWeight = 0.7`；base CLI 默认仍为 `0.75`（B3）。
 - 批量搜索复用原生 `Generator`（B6），`setupGenerator` 的约 0.29 s 每个搜索会话
   只付一次，而不是每个种子一次。
