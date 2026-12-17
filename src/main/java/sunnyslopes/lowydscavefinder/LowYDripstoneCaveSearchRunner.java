@@ -49,9 +49,9 @@ public class LowYDripstoneCaveSearchRunner {
     }
 
     /**
-     * Block-cell centers in the 24..128 shell at {@code afkY = yMin + 23} for
-     * the default -63..-51 window.  This is the default-model calibration for
-     * the input presets; the per-result percentage uses the exact value from
+     * Block-cell centers in the 24..128 shell at {@code afkY = -39} for the
+     * historical -62..-53 calibration window.  This remains the input-preset
+     * denominator; the per-result percentage uses the exact value from
      * {@link #fullAreaFor(int, int, int)} instead.
      */
     public static final double RIVER_AREA_FULL = 49_659.0;
@@ -76,10 +76,10 @@ public class LowYDripstoneCaveSearchRunner {
     public static final float DEFAULT_RIVER_WEIGHT = 0.7f;
 
     /** Precise layer window: sampled layers [yMin, yMax] (B1). */
-    public static final int DEFAULT_Y_MIN = -63;
-    public static final int DEFAULT_Y_MAX = -51;
+    public static final int DEFAULT_Y_MIN = -62;
+    public static final int DEFAULT_Y_MAX = -53;
     /** Coarse-stage recall height; the climate prefilter is Y-independent today. */
-    public static final int DEFAULT_COARSE_Y = -51;
+    public static final int DEFAULT_COARSE_Y = -53;
     /**
      * AFK / player Y of the shell model: lowest sampled layer + 23.
      *
@@ -87,7 +87,7 @@ public class LowYDripstoneCaveSearchRunner {
      * {@code (result x, afkY, result z)}.  While every layer stays within ±24
      * of the AFK Y the shell cross-section area is identical on every layer,
      * so the whole plateau is equivalent; +23 keeps the window inside it with
-     * one block of margin at the lower edge (-40 for the default -63..-51).
+     * one block of margin at the lower edge (-39 for the default -62..-53).
      */
     public static final int AFK_OFFSET_FROM_Y_MIN = 23;
 
@@ -112,7 +112,7 @@ public class LowYDripstoneCaveSearchRunner {
         return Math.min(layers, MAX_Y_SPAN);
     }
 
-    /** Result-set model tag, e.g. {@code drowned-weighted-shell-b/13/afk-40}. */
+    /** Result-set model tag, e.g. {@code drowned-weighted-shell-b/10/afk-39}. */
     public static String modelId(int yMin, int yMax) {
         return modelId(yMin, yMax, defaultAfkY(yMin));
     }

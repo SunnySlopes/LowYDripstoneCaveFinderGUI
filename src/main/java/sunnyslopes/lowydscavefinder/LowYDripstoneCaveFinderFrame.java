@@ -38,7 +38,7 @@ public class LowYDripstoneCaveFinderFrame extends JFrame {
     private static final int DEFAULT_LIST_MAX_Z = 4095;
 
     /**
-     * 默认模型（-63..-51、AFK=-40）的精确球壳分母，只用于下面这些**输入预设**的标定。
+     * 默认模型（-62..-53、AFK=-39）的精确球壳分母，只用于下面这些**输入预设**的标定。
      * 运行期的面积 ↔ 占比换算一律走 {@link #currentFullArea}：层范围一改，满分随之变化。
      */
     private static final double RIVER_AREA_FULL = LowYDripstoneCaveSearchRunner.RIVER_AREA_FULL;
@@ -76,6 +76,8 @@ public class LowYDripstoneCaveFinderFrame extends JFrame {
     /** 软警告阈值（不阻断）：跨度 > 24 层会明显变慢；最低层高于 -58 不满足低Y农场前提。 */
     private static final int Y_SOFT_SPAN_UI = 24;
     private static final int Y_SOFT_MIN_UI = -58;
+    /** 上界达到此值及以上时阻断启动：高于 y=58 的溶洞不会刷新溺尸。 */
+    private static final int Y_DROWNED_SPAWN_HARD_MAX = 58;
 
     // 单种子搜索相关组件
     private JLabel searchSeedLabel;
@@ -1182,6 +1184,7 @@ public class LowYDripstoneCaveFinderFrame extends JFrame {
             if (yMin > yMax) return null;
             if (yMin < Y_LIMIT_MIN_UI || yMax > Y_LIMIT_MAX_UI) return null;
             if (yMax - yMin + 1 > MAX_Y_SPAN_UI) return null;
+            if (yMax >= Y_DROWNED_SPAWN_HARD_MAX) return null;
             return new YRange(yMin, yMax);
         } catch (NumberFormatException e) {
             return null;
@@ -1221,6 +1224,12 @@ public class LowYDripstoneCaveFinderFrame extends JFrame {
         if (layers > MAX_Y_SPAN_UI) {
             JOptionPane.showMessageDialog(this,
                     getString("error.ySpanTooLarge", layers, MAX_Y_SPAN_UI),
+                    getString("prompt.error"), JOptionPane.ERROR_MESSAGE);
+            return null;
+        }
+        if (yMax >= Y_DROWNED_SPAWN_HARD_MAX) {
+            JOptionPane.showMessageDialog(this,
+                    getString("error.yMaxTooHighForDrowned"),
                     getString("prompt.error"), JOptionPane.ERROR_MESSAGE);
             return null;
         }
@@ -1265,7 +1274,7 @@ public class LowYDripstoneCaveFinderFrame extends JFrame {
     // 排序搜索结果（按加权总面积 total 从大到小；行格式含 s= total cave= river=）
 
     /**
-     * 从结果行解析加权总面积 total，格式 /tp x -40 z s=total/49659 = pct% cave=N river=M
+     * 从结果行解析加权总面积 total，格式 /tp x -39 z s=total/49659 = pct% cave=N river=M
      */
     private int parseAreaFromResultLine(String line) {
         int sIdx = line.indexOf("s=");
